@@ -109,7 +109,7 @@ public class CmsUserLog {
      */
     public static void logPasswordResetRequest(CmsObject cms, String user) {
 
-        LOG.info("password reset request: " + user + " " + context(cms));
+        LOG.info("password reset request: " + HtmlUtils.htmlEscape(String.valueOf(user).replace("\n", "").replace("\r", "")) + " " + context(cms));
     }
 
     /**
