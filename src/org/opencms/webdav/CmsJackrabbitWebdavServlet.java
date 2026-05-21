@@ -58,6 +58,7 @@ import org.apache.jackrabbit.webdav.lock.SimpleLockManager;
 import org.apache.jackrabbit.webdav.server.AbstractWebdavServlet;
 
 import com.google.common.collect.Iterators;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Webdav access servlet for OpenCms, implemented using jackrabbit-webdav library.
@@ -214,7 +215,7 @@ public class CmsJackrabbitWebdavServlet extends AbstractWebdavServlet {
     protected void service(HttpServletRequest request, HttpServletResponse response)
     throws ServletException, IOException {
 
-        LOG.debug("WEBDAV: " + request.getMethod() + " " + request.getRequestURI());
+        LOG.debug(HtmlUtils.htmlEscape(String.valueOf("WEBDAV: " + request.getMethod() + " " + request.getRequestURI()).replace("\n", "").replace("\r", "")));
         //printHeaderInfo(request);
         if (Boolean.parseBoolean(m_repository.getConfiguration().getString("failOnRangeHeader", "false"))) {
             // The MacOS WebDav client uses range requests and seems to assume they work even if the server sends a HTTP status of 200
