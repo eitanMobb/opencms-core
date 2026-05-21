@@ -1370,7 +1370,7 @@ public final class OpenCmsCore {
         String siteroot = sessionInfo.getSiteRoot();
         if (siteroot == null) {
             // not sure if this can actually happen?
-            LOG.debug(p + "site root from session info was null, determining site root from current request's host");
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "site root from session info was null, determining site root from current request's host");
             siteroot = site.getSiteRoot();
         }
         // initialize user from request
