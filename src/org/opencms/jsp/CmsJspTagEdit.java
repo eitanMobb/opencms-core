@@ -56,6 +56,7 @@ import javax.servlet.jsp.PageContext;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /** This tag is used to attach an edit provider to a snippet of HTML. */
 public class CmsJspTagEdit extends CmsJspScopedVarBodyTagSuport {
@@ -124,7 +125,7 @@ public class CmsJspTagEdit extends CmsJspScopedVarBodyTagSuport {
                 modelFile = cmsObject.readFile(sitePath);
             } catch (CmsException e) {
                 LOG.warn(
-                    "The resource at path" + sitePath + "could not be read. Thus it can not be used as model file.",
+                    "The resource at path" + HtmlUtils.htmlEscape(String.valueOf(sitePath).replace("\n", "").replace("\r", "")) + "could not be read. Thus it can not be used as model file.",
                     e);
             }
         }

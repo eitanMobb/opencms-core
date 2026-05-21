@@ -1341,7 +1341,7 @@ public final class OpenCmsCore {
         String url = req.getRequestURL().toString();
         String p = "[ " + url + " ] ";
         if (LOG.isDebugEnabled()) {
-            LOG.debug(p + "Trying to init cms object from session for request \"" + req.toString() + "\".");
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "Trying to init cms object from session for request \"" + req.toString() + "\".");
         }
         // try to get an OpenCms user session info object for this request
         CmsSessionInfo sessionInfo = m_sessionManager.getSessionInfo(req);
@@ -1376,7 +1376,7 @@ public final class OpenCmsCore {
         CmsUser user = m_securityManager.readUser(null, sessionInfo.getUserId());
 
         if (LOG.isDebugEnabled()) {
-            LOG.debug(p + "Initializing cms object with user \"" + user.getName() + "\".");
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "Initializing cms object with user \"" + user.getName() + "\".");
             LOG.debug(p + "siteRoot = " + siteroot);
         }
         return initCmsObject(req, user, siteroot, project, sessionInfo.getOrganizationalUnitFqn());
@@ -2826,7 +2826,7 @@ public final class OpenCmsCore {
             // file not found - display 404 error.
             status = HttpServletResponse.SC_NOT_FOUND;
         } else if (t instanceof CmsException) {
-            LOG.error(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.error(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
             if (t.getCause() != null) {
                 t = t.getCause();
             }

@@ -145,6 +145,7 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.Sets;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Handles all RPC services related to the gallery dialog.<p>
@@ -2558,7 +2559,7 @@ public class CmsGalleryService extends CmsGwtService implements I_CmsGalleryServ
                                 data.getGalleryStoragePrefix(),
                                 referenceType);
                         } catch (Exception e) {
-                            LOG.error("Could not read reference resource: " + conf.getReferencePath());
+                            LOG.error("Could not read reference resource: " + HtmlUtils.htmlEscape(String.valueOf(conf.getReferencePath()).replace("\n", "").replace("\r", "")));
                         }
                     }
 
@@ -2588,7 +2589,7 @@ public class CmsGalleryService extends CmsGwtService implements I_CmsGalleryServ
                         if (galleryExists) {
                             data.setStartGallery(startGallery);
                         } else {
-                            LOG.error("Could not read start gallery: " + startGallery);
+                            LOG.error("Could not read start gallery: " + HtmlUtils.htmlEscape(String.valueOf(startGallery).replace("\n", "").replace("\r", "")));
                             data.setStartGallery(null);
                         }
                     } else {

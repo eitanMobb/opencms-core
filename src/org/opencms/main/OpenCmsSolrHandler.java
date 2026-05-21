@@ -52,6 +52,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.apache.commons.logging.Log;
 import org.apache.solr.common.params.CommonParams;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * The OpenCms Solr handler.<p>
@@ -261,7 +262,7 @@ public class OpenCmsSolrHandler extends HttpServlet implements I_CmsRequestHandl
                 if (LOG.isDebugEnabled()) {
                     LOG.debug(
                         "Called Solr handler with forbidden 'wt' parameter value '"
-                            + origWtValue
+                            + HtmlUtils.htmlEscape(String.valueOf(origWtValue).replace("\n", "").replace("\r", ""))
                             + "'. The value is removed.");
                 }
                 context.m_params.remove(CommonParams.WT);
