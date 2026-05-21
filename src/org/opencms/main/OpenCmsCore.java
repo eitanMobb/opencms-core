@@ -1341,7 +1341,7 @@ public final class OpenCmsCore {
         String url = req.getRequestURL().toString();
         String p = "[ " + url + " ] ";
         if (LOG.isDebugEnabled()) {
-            LOG.debug(p + "Trying to init cms object from session for request \"" + req.toString() + "\".");
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "Trying to init cms object from session for request \"" + req.toString() + "\".");
         }
         // try to get an OpenCms user session info object for this request
         CmsSessionInfo sessionInfo = m_sessionManager.getSessionInfo(req);
