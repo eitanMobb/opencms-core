@@ -2823,7 +2823,7 @@ public final class OpenCmsCore {
             status = HttpServletResponse.SC_SERVICE_UNAVAILABLE;
             isGuest = false;
         } else if (t instanceof CmsVfsResourceNotFoundException) {
-            LOG.warn(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
             // file not found - display 404 error.
             status = HttpServletResponse.SC_NOT_FOUND;
         } else if (t instanceof CmsException) {
