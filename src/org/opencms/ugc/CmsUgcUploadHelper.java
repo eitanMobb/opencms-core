@@ -42,6 +42,7 @@ import org.apache.commons.fileupload.FileItem;
 import org.apache.commons.logging.Log;
 
 import com.google.common.collect.Maps;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * A helper class which processes and stores uploaded form data belonging to a single form edit session.<p>
@@ -73,7 +74,7 @@ public class CmsUgcUploadHelper {
             for (FileItem item : items) {
                 LOG.debug(formDataId + ": " + item.toString());
                 if (!item.isFormField() && CmsStringUtil.isEmptyOrWhitespaceOnly(item.getName())) {
-                    LOG.debug(formDataId + ": skipping previous file field because it is empty");
+                    LOG.debug(HtmlUtils.htmlEscape(String.valueOf(formDataId).replace("\n", "").replace("\r", "")) + ": skipping previous file field because it is empty");
                 } else {
                     itemMap.put(item.getFieldName(), new CmsUgcDataItem(item));
                 }
