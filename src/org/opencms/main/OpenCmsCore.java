@@ -2835,7 +2835,7 @@ public final class OpenCmsCore {
             // only log to debug channel any exceptions caused by a client abort - this is tomcat specific
             LOG.debug(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
         } else {
-            LOG.error(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.error(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
         }
 
         if (status < 1) {
