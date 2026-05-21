@@ -64,7 +64,7 @@ public class CmsUserLog {
      */
     public static void logLoginFailure(CmsObject cms, String user) {
 
-        LOG.info("login failed: " + formatUser(user) + " " + context(cms));
+        LOG.info(HtmlUtils.htmlEscape(String.valueOf("login failed: " + formatUser(user) + " " + context(cms)).replace("\n", "").replace("\r", "")));
     }
 
     /**
