@@ -62,6 +62,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * The default workflow manager implementation, which supports 2 basic actions, Release and Publish.
@@ -118,7 +119,7 @@ public class CmsExtendedWorkflowManager extends CmsDefaultWorkflowManager {
                 "workflow action: "
                     + userCms.getRequestContext().getCurrentUser().getName()
                     + " "
-                    + action.getAction());
+                    + HtmlUtils.htmlEscape(String.valueOf(action.getAction()).replace("\n", "").replace("\r", "")));
             List<String> resourceNames = new ArrayList<String>();
             for (CmsResource resource : resources) {
                 resourceNames.add(resource.getRootPath());
