@@ -1224,7 +1224,7 @@ public class CmsMacroResolver implements I_CmsMacroResolver {
                         "Terminated macro resolution after 1000 iterations. Last substitution is \""
                             + HtmlUtils.htmlEscape(String.valueOf(lastResult).replace("\n", "").replace("\r", ""))
                             + "\" to \""
-                            + result
+                            + HtmlUtils.htmlEscape(String.valueOf(result).replace("\n", "").replace("\r", ""))
                             + "\".");
                 }
             } while (!result.equals(lastResult) && (count < 1000));
