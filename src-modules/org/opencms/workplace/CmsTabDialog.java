@@ -411,7 +411,11 @@ public abstract class CmsTabDialog extends CmsDialog {
         String activeTab = getTabParameterOrder().get(getActiveTab() - 1);
         Map<String, Object> params = paramValues();
         Iterator<Entry<String, Object>> i = params.entrySet().iterator();
+        int counter = 0;
         while (i.hasNext()) {
+            if(counter > 5000)
+                break;
+            counter++;
             Entry<String, Object> entry = i.next();
             String param = entry.getKey();
             if (!param.startsWith(activeTab)) {
