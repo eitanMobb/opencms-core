@@ -2559,7 +2559,7 @@ public class CmsGalleryService extends CmsGwtService implements I_CmsGalleryServ
                                 data.getGalleryStoragePrefix(),
                                 referenceType);
                         } catch (Exception e) {
-                            LOG.error("Could not read reference resource: " + conf.getReferencePath());
+                            LOG.error("Could not read reference resource: " + HtmlUtils.htmlEscape(String.valueOf(conf.getReferencePath()).replace("\n", "").replace("\r", "")));
                         }
                     }
 
