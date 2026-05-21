@@ -58,6 +58,7 @@ import org.apache.commons.logging.Log;
 
 import com.google.gwt.user.server.rpc.RemoteServiceServlet;
 import com.google.gwt.user.server.rpc.SerializationPolicy;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Wrapper for GWT services served through OpenCms.<p>
@@ -201,7 +202,7 @@ public class CmsGwtService extends RemoteServiceServlet {
      */
     public void logError(Throwable t) {
 
-        LOG.error(t.getLocalizedMessage(), t);
+        LOG.error(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage()).replace("\n", "").replace("\r", "")), t);
     }
 
     /**

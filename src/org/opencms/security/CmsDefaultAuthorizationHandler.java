@@ -57,6 +57,7 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.codec.binary.Base64;
 
 import com.google.common.base.Joiner;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Defines default authorization methods.<p>
@@ -384,7 +385,7 @@ public class CmsDefaultAuthorizationHandler extends A_CmsAuthorizationHandler {
         String pathSpec = m_parameters.get(PARAM_HTTP_BASICAUTH_USESTARTSETTINGS_PATHS);
 
         if (!checkPath(req.getRequestURI(), pathSpec)) {
-            LOG.debug("checkPath returned false for " + req.getRequestURI() + ", pathSpec=" + pathSpec);
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf("checkPath returned false for " + req.getRequestURI() + ", pathSpec=" + pathSpec).replace("\n", "").replace("\r", "")));
             return false;
         }
         if (!checkUser(cms, userSpec)) {

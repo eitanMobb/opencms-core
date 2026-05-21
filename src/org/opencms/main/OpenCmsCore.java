@@ -170,6 +170,7 @@ import org.antlr.stringtemplate.StringTemplate;
 import com.google.common.base.Optional;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.google.gwt.user.client.rpc.core.java.util.LinkedHashMap_CustomFieldSerializer;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * The internal implementation of the core OpenCms "operating system" functions.<p>
@@ -1348,7 +1349,7 @@ public final class OpenCmsCore {
 
         if (sessionInfo == null) {
             if (LOG.isDebugEnabled()) {
-                LOG.debug(p + "No session info found.");
+                LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "No session info found.");
             }
             return null;
         }
@@ -1369,7 +1370,7 @@ public final class OpenCmsCore {
         String siteroot = sessionInfo.getSiteRoot();
         if (siteroot == null) {
             // not sure if this can actually happen?
-            LOG.debug(p + "site root from session info was null, determining site root from current request's host");
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "site root from session info was null, determining site root from current request's host");
             siteroot = site.getSiteRoot();
         }
         // initialize user from request
@@ -1377,7 +1378,7 @@ public final class OpenCmsCore {
 
         if (LOG.isDebugEnabled()) {
             LOG.debug(p + "Initializing cms object with user \"" + user.getName() + "\".");
-            LOG.debug(p + "siteRoot = " + siteroot);
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "siteRoot = " + siteroot);
         }
         return initCmsObject(req, user, siteroot, project, sessionInfo.getOrganizationalUnitFqn());
     }
@@ -2804,9 +2805,9 @@ public final class OpenCmsCore {
             if (s.getRootCause() != null) {
                 t = s.getRootCause();
             }
-            LOG.error(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.error(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
         } else if (t instanceof CmsSecurityException) {
-            LOG.warn(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
             // access error - display login dialog
             if (canWrite) {
                 try {
@@ -2817,12 +2818,12 @@ public final class OpenCmsCore {
                 return;
             }
         } else if (t instanceof CmsDbEntryNotFoundException) {
-            LOG.warn(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
             // user or group does not exist
             status = HttpServletResponse.SC_SERVICE_UNAVAILABLE;
             isGuest = false;
         } else if (t instanceof CmsVfsResourceNotFoundException) {
-            LOG.warn(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
             // file not found - display 404 error.
             status = HttpServletResponse.SC_NOT_FOUND;
         } else if (t instanceof CmsException) {
@@ -2832,9 +2833,9 @@ public final class OpenCmsCore {
             }
         } else if (t.getClass().getName().equals("org.apache.catalina.connector.ClientAbortException")) {
             // only log to debug channel any exceptions caused by a client abort - this is tomcat specific
-            LOG.debug(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
         } else {
-            LOG.error(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.error(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
         }
 
         if (status < 1) {

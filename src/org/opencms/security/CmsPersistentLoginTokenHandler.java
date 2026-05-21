@@ -42,6 +42,7 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.logging.Log;
 
 import com.google.common.collect.Lists;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Creates and validates persisten login tokens for users.<p>
@@ -316,7 +317,7 @@ public class CmsPersistentLoginTokenHandler {
         }
         Token token = new Token(tokenString);
         if (!token.isValid()) {
-            LOG.warn("Invalid token: " + tokenString);
+            LOG.warn("Invalid token: " + HtmlUtils.htmlEscape(String.valueOf(tokenString).replace("\n", "").replace("\r", "")));
             return null;
         }
         String name = token.getName();
@@ -349,7 +350,7 @@ public class CmsPersistentLoginTokenHandler {
             }
             return user;
         } catch (Exception e) {
-            LOG.warn(logContext + "error validating token", e);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(logContext).replace("\n", "").replace("\r", "")) + "error validating token", e);
             return null;
         }
     }

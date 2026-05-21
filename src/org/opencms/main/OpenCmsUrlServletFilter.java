@@ -44,6 +44,7 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.logging.Log;
 import org.apache.logging.log4j.CloseableThreadContext;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Implements a servlet filter for URL rewriting.
@@ -135,7 +136,7 @@ public class OpenCmsUrlServletFilter implements Filter {
             loggingInfo.put("request_url", url);
         }
         try (CloseableThreadContext.Instance threadContext = CloseableThreadContext.putAll(loggingInfo)) {
-            LOG.info("Updating log context: " + loggingInfo);
+            LOG.info("Updating log context: " + HtmlUtils.htmlEscape(String.valueOf(loggingInfo).replace("\n", "").replace("\r", "")));
             if (m_isInitialized || tryToInitialize()) {
                 if (request instanceof HttpServletRequest) {
                     HttpServletRequest req = (HttpServletRequest)request;

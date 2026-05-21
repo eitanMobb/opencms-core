@@ -61,6 +61,7 @@ import org.apache.commons.collections.Buffer;
 import org.apache.commons.collections.BufferUtils;
 import org.apache.commons.collections.buffer.CircularFifoBuffer;
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Keeps track of the sessions running on the OpenCms server and
@@ -904,7 +905,7 @@ public class CmsSessionManager {
         if (LOG.isDebugEnabled()) {
             LOG.debug(tid + Messages.get().getBundle().key(Messages.LOG_SESSION_CREATED_1, event.getSession().getId()));
             if (request != null) {
-                LOG.debug(tid + "Session created in request: " + request.getRequestURL());
+                LOG.debug(HtmlUtils.htmlEscape(String.valueOf(tid + "Session created in request: " + request.getRequestURL()).replace("\n", "").replace("\r", "")));
             }
             StringWriter sw = new StringWriter();
             new Throwable("").printStackTrace(new PrintWriter(sw));

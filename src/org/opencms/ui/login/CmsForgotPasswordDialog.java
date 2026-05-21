@@ -58,6 +58,7 @@ import com.vaadin.v7.data.validator.EmailValidator;
 import com.vaadin.v7.ui.AbstractField;
 import com.vaadin.v7.ui.TextField;
 import com.vaadin.v7.ui.VerticalLayout;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Dialog to request a password reset link if you forgot your passsword.<p>
@@ -177,7 +178,7 @@ public class CmsForgotPasswordDialog extends VerticalLayout implements I_CmsHasB
      */
     public static boolean sendPasswordResetLink(CmsObject cms, String fullUserName, String email) {
 
-        LOG.info("Trying to find user for email " + email);
+        LOG.info("Trying to find user for email " + HtmlUtils.htmlEscape(String.valueOf(email).replace("\n", "").replace("\r", "")));
         email = email.trim();
 
         try {

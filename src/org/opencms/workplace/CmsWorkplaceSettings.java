@@ -46,6 +46,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Object to conveniently access and modify the state of the workplace for a user,
@@ -325,7 +326,7 @@ public class CmsWorkplaceSettings {
     public String getLastUsedGallery(String galleryKey) {
 
         String result = m_lastUsedGalleries.get(galleryKey);
-        LOG.info("user=" + m_user.getName() + ": getLastUsedGallery " + galleryKey + " : returning " + result);
+        LOG.info("user=" + m_user.getName() + ": getLastUsedGallery " + HtmlUtils.htmlEscape(String.valueOf(galleryKey).replace("\n", "").replace("\r", "")) + " : returning " + result);
         return result;
     }
 
@@ -669,7 +670,7 @@ public class CmsWorkplaceSettings {
     public void setLastUsedGallery(String galleryKey, String gallerypath) {
 
         m_lastUsedGalleries.put(galleryKey, gallerypath);
-        LOG.info("user=" + m_user.getName() + ": setLastUsedGallery " + galleryKey + " -> " + gallerypath);
+        LOG.info("user=" + m_user.getName() + ": setLastUsedGallery " + HtmlUtils.htmlEscape(String.valueOf(galleryKey).replace("\n", "").replace("\r", "")) + " -> " + gallerypath);
     }
 
     /**

@@ -124,6 +124,7 @@ import org.apache.commons.logging.Log;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Multimap;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * A service class for reading the VFS tree.<p>
@@ -532,7 +533,7 @@ public class CmsVfsService extends CmsGwtService implements I_CmsVfsService {
             data.initialize(getCmsObject(), classArg, OpenCms.getWorkplaceManager().getWorkplaceLocale(getCmsObject()));
             I_CmsDataViewItem item = data.getItemById(id);
             if (item == null) {
-                LOG.warn("no dataview item found for id: " + id + " (config=" + config + ")");
+                LOG.warn("no dataview item found for id: " + id + " (config=" + HtmlUtils.htmlEscape(String.valueOf(config).replace("\n", "").replace("\r", "")) + ")");
                 return null;
             }
             return item.getImage();

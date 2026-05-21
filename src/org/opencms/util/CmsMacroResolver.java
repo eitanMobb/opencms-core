@@ -73,6 +73,7 @@ import org.apache.commons.collections.Factory;
 import org.apache.commons.logging.Log;
 
 import com.google.common.base.Function;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Resolves macros in the form of <code>%(key)</code> or <code>${key}</code> in an input String.<p>
@@ -1221,9 +1222,9 @@ public class CmsMacroResolver implements I_CmsMacroResolver {
                 if ((count >= 1000) && LOG.isErrorEnabled()) {
                     LOG.error(
                         "Terminated macro resolution after 1000 iterations. Last substitution is \""
-                            + lastResult
+                            + HtmlUtils.htmlEscape(String.valueOf(lastResult).replace("\n", "").replace("\r", ""))
                             + "\" to \""
-                            + result
+                            + HtmlUtils.htmlEscape(String.valueOf(result).replace("\n", "").replace("\r", ""))
                             + "\".");
                 }
             } while (!result.equals(lastResult) && (count < 1000));

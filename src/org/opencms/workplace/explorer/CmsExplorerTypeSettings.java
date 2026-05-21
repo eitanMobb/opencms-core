@@ -47,6 +47,7 @@ import java.util.Map;
 import java.util.Set;
 
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Holds all information to build the explorer context menu of a resource type
@@ -955,7 +956,7 @@ public class CmsExplorerTypeSettings implements Comparable<CmsExplorerTypeSettin
         try {
             m_viewOrder = Integer.valueOf(viewOrder);
         } catch (NumberFormatException e) {
-            LOG.debug("Type " + name + " has no or invalid view order:" + viewOrder);
+            LOG.debug("Type " + HtmlUtils.htmlEscape(String.valueOf(name).replace("\n", "").replace("\r", "")) + " has no or invalid view order:" + viewOrder);
         }
         m_isView = Boolean.valueOf(isView).booleanValue();
         m_namePattern = namePattern;

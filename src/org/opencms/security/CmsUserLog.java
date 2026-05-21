@@ -35,6 +35,7 @@ import org.opencms.util.CmsFileUtil;
 import java.util.TreeMap;
 
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Class with static methods for logging user-related operations in a centralized manner.
@@ -52,7 +53,7 @@ public class CmsUserLog {
      */
     public static void logLogin(CmsObject cms, String user) {
 
-        LOG.info("login successful: " + formatUser(user) + " " + context(cms));
+        LOG.info(HtmlUtils.htmlEscape(String.valueOf("login successful: " + formatUser(user) + " " + context(cms)).replace("\n", "").replace("\r", "")));
     }
 
     /**
@@ -63,7 +64,7 @@ public class CmsUserLog {
      */
     public static void logLoginFailure(CmsObject cms, String user) {
 
-        LOG.info("login failed: " + formatUser(user) + " " + context(cms));
+        LOG.info(HtmlUtils.htmlEscape(String.valueOf("login failed: " + formatUser(user) + " " + context(cms)).replace("\n", "").replace("\r", "")));
     }
 
     /**
@@ -108,7 +109,7 @@ public class CmsUserLog {
      */
     public static void logPasswordResetRequest(CmsObject cms, String user) {
 
-        LOG.info("password reset request: " + user + " " + context(cms));
+        LOG.info("password reset request: " + HtmlUtils.htmlEscape(String.valueOf(user).replace("\n", "").replace("\r", "")) + " " + context(cms));
     }
 
     /**

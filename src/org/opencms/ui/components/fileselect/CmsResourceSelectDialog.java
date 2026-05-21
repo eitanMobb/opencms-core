@@ -56,6 +56,7 @@ import com.vaadin.v7.data.Property.ValueChangeListener;
 import com.vaadin.v7.data.util.IndexedContainer;
 import com.vaadin.v7.shared.ui.combobox.FilteringMode;
 import com.vaadin.v7.ui.ComboBox;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Dialog with a site selector and file tree which can be used to select resources.<p>
@@ -290,7 +291,7 @@ public class CmsResourceSelectDialog extends CustomComponent {
                 if (newSiteRoot == null) {
                     LOG.warn(
                         "Couldn't open path in site selector because neither root site nor system folder are in the site selector. path="
-                            + path);
+                            + HtmlUtils.htmlEscape(String.valueOf(path).replace("\n", "").replace("\r", "")));
                     return;
                 }
                 getSiteSelector().setValue(newSiteRoot);
