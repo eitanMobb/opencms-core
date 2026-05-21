@@ -1349,7 +1349,7 @@ public final class OpenCmsCore {
 
         if (sessionInfo == null) {
             if (LOG.isDebugEnabled()) {
-                LOG.debug(p + "No session info found.");
+                LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "No session info found.");
             }
             return null;
         }
