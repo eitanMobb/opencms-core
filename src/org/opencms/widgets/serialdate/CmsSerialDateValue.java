@@ -43,6 +43,7 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /** Server-side implementation of {@link org.opencms.acacia.shared.I_CmsSerialDateValue}. */
 public class CmsSerialDateValue extends A_CmsSerialDateValue {
@@ -410,7 +411,7 @@ public class CmsSerialDateValue extends A_CmsSerialDateValue {
                 CmsUUID uuid = CmsUUID.valueOf(id);
                 return uuid;
             } catch (NumberFormatException e) {
-                LOG.debug("Reading optional UUID failed. Could not convert \"" + id + "\" to a valid UUID.");
+                LOG.debug("Reading optional UUID failed. Could not convert \"" + HtmlUtils.htmlEscape(String.valueOf(id).replace("\n", "").replace("\r", "")) + "\" to a valid UUID.");
             }
         }
         return null;
