@@ -350,7 +350,7 @@ public class CmsPersistentLoginTokenHandler {
             }
             return user;
         } catch (Exception e) {
-            LOG.warn(logContext + "error validating token", e);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(logContext).replace("\n", "").replace("\r", "")) + "error validating token", e);
             return null;
         }
     }
