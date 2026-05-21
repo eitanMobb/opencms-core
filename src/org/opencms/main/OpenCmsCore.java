@@ -170,6 +170,7 @@ import org.antlr.stringtemplate.StringTemplate;
 import com.google.common.base.Optional;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.google.gwt.user.client.rpc.core.java.util.LinkedHashMap_CustomFieldSerializer;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * The internal implementation of the core OpenCms "operating system" functions.<p>
@@ -2832,7 +2833,7 @@ public final class OpenCmsCore {
             }
         } else if (t.getClass().getName().equals("org.apache.catalina.connector.ClientAbortException")) {
             // only log to debug channel any exceptions caused by a client abort - this is tomcat specific
-            LOG.debug(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
         } else {
             LOG.error(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
         }
