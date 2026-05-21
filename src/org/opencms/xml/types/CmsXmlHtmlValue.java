@@ -51,6 +51,7 @@ import org.apache.commons.logging.Log;
 import org.dom4j.Attribute;
 import org.dom4j.Element;
 import org.htmlparser.util.ParserException;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Describes the XML content type "OpenCmsHtml".<p>
@@ -327,7 +328,7 @@ public class CmsXmlHtmlValue extends A_CmsXmlContentValue implements I_CmsJsonFo
                 context = "(file=" + m_document.getFile().getRootPath() + ")";
             }
             LOG.warn("HTML cleanup produced invalid null characters in output. " + context);
-            LOG.debug("HTML cleanup output = " + jtidyOutput);
+            LOG.debug("HTML cleanup output = " + HtmlUtils.htmlEscape(String.valueOf(jtidyOutput).replace("\n", "").replace("\r", "")));
         }
         return outputWithoutNullChars;
     }
