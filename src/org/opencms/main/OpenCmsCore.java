@@ -1378,7 +1378,7 @@ public final class OpenCmsCore {
 
         if (LOG.isDebugEnabled()) {
             LOG.debug(p + "Initializing cms object with user \"" + user.getName() + "\".");
-            LOG.debug(p + "siteRoot = " + siteroot);
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(p).replace("\n", "").replace("\r", "")) + "siteRoot = " + siteroot);
         }
         return initCmsObject(req, user, siteroot, project, sessionInfo.getOrganizationalUnitFqn());
     }
