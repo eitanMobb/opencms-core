@@ -70,7 +70,7 @@ public class CmsUgcUploadHelper {
 
         if (items != null) {
             Map<String, I_CmsFormDataItem> itemMap = Maps.newHashMap();
-            LOG.debug(formDataId + ": Processing file items");
+            LOG.debug(HtmlUtils.htmlEscape(String.valueOf(formDataId).replace("\n", "").replace("\r", "")) + ": Processing file items");
             for (FileItem item : items) {
                 LOG.debug(HtmlUtils.htmlEscape(String.valueOf(formDataId).replace("\n", "").replace("\r", "")) + ": " + item.toString());
                 if (!item.isFormField() && CmsStringUtil.isEmptyOrWhitespaceOnly(item.getName())) {
