@@ -50,6 +50,7 @@ import javax.servlet.jsp.JspException;
 import javax.servlet.jsp.PageContext;
 
 import org.apache.commons.logging.Log;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Basic functions for direct edit providers.<p>
@@ -164,9 +165,9 @@ public abstract class A_CmsDirectEditProvider implements I_CmsDirectEditProvider
             // all exceptions: don't mix up the result HTML, always return INACTIVE mode
             if (LOG.isWarnEnabled()) {
                 LOG.warn(
-                    org.opencms.workplace.editors.Messages.get().getBundle().key(
+                    HtmlUtils.htmlEscape(String.valueOf(org.opencms.workplace.editors.Messages.get().getBundle().key(
                         org.opencms.workplace.editors.Messages.LOG_CALC_EDIT_MODE_FAILED_1,
-                        resourceName),
+                        resourceName)).replace("\n", "").replace("\r", "")),
                     e);
             }
         }
