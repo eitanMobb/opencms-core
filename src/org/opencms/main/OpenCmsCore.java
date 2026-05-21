@@ -2818,7 +2818,7 @@ public final class OpenCmsCore {
                 return;
             }
         } else if (t instanceof CmsDbEntryNotFoundException) {
-            LOG.warn(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
             // user or group does not exist
             status = HttpServletResponse.SC_SERVICE_UNAVAILABLE;
             isGuest = false;
