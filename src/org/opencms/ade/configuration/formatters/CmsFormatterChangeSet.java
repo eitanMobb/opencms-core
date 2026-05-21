@@ -260,7 +260,7 @@ public class CmsFormatterChangeSet implements Cloneable {
             if (!siteRoot.endsWith("/")) {
                 siteRoot += "/";
             }
-            String regex = "^(/system/|" + OpenCms.getSiteManager().getSharedFolder() + "|" + siteRoot + ").*";
+            String regex = "^(/system/|" + OpenCms.getSiteManager().getSharedFolder() + "|" + Pattern.quote(siteRoot) + ").*";
 
             m_pathPattern = Pattern.compile(regex);
         }
