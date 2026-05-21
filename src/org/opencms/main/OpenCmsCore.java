@@ -2807,7 +2807,7 @@ public final class OpenCmsCore {
             }
             LOG.error(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
         } else if (t instanceof CmsSecurityException) {
-            LOG.warn(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL(), t);
+            LOG.warn(HtmlUtils.htmlEscape(String.valueOf(t.getLocalizedMessage() + " rendering URL " + req.getRequestURL()).replace("\n", "").replace("\r", "")), t);
             // access error - display login dialog
             if (canWrite) {
                 try {
