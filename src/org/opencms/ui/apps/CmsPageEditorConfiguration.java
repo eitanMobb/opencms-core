@@ -213,7 +213,7 @@ public class CmsPageEditorConfiguration extends A_CmsWorkplaceAppConfiguration i
                     page = cms.getSitePath(mainDefaultFile);
                 }
             } catch (CmsException e) {
-                LOG.error(e.getLocalizedMessage(), e);
+                LOG.error("Unexpected error: mobb-d28bac8961b8e673b31c04484eacf030", e);
             }
         }
         return page;
