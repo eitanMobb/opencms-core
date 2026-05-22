@@ -875,7 +875,7 @@ public class CmsCategoryService {
                         result.add(actualCat);
                     } catch (CmsException ex) {
                         if (LOG.isDebugEnabled()) {
-                            LOG.debug(e.getLocalizedMessage(), ex);
+                            LOG.debug("Unexpected error: mobb-6df464b331fa405adf8f4f590eb5ce12", ex);
                         }
                     }
                 }
