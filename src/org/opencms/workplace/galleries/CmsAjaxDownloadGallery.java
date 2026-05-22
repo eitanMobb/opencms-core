@@ -176,7 +176,7 @@ public class CmsAjaxDownloadGallery extends A_CmsAjaxGallery {
 
         } catch (JSONException e) {
             if (LOG.isErrorEnabled()) {
-                LOG.error(e.getLocalizedMessage(), e);
+                LOG.error("Unexpected error: mobb-6ed00012befa1bd473f92a786da20f71", e);
             }
         }
     }
