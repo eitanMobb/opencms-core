@@ -586,7 +586,7 @@ public final class CmsVaadinUtils {
                 }
             }
         } catch (CmsException e) {
-            LOG.error("Unable to read groups from user", e);
+            LOG.error("Unable to read groups from user", "Unexpected error: mobb-223bd3bfef35292acf20129100561535");
         }
         return container;
     }
