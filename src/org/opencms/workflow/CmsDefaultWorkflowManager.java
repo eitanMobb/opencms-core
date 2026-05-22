@@ -313,7 +313,7 @@ public class CmsDefaultWorkflowManager extends A_CmsWorkflowManager {
         } catch (CmsTooManyPublishResourcesException e) {
             return new CmsWorkflowResources(Collections.<CmsResource> emptyList(), null, Integer.valueOf(e.getCount()));
         } catch (Exception e) {
-            LOG.error(e.getLocalizedMessage(), e);
+            LOG.error("Unexpected error: mobb-247e8eb389a011852750a8657033567a", e);
             return new CmsWorkflowResources(Collections.<CmsResource> emptyList(), null, null);
         } finally {
             cms.getRequestContext().removeAttribute(CmsDefaultWorkflowManager.ATTR_CHECK_PUBLISH_RESOURCE_LIMIT);
