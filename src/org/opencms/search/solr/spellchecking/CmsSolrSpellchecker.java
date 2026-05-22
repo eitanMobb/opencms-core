@@ -305,7 +305,7 @@ public final class CmsSolrSpellchecker {
         } catch (Exception e) {
             try {
                 response.put(JSON_ERROR, true);
-                LOG.debug("Error while assembling spellcheck response in JSON format.", e);
+                LOG.debug("Error while assembling spellcheck response in JSON format.", "Unexpected error: mobb-01b9c51ec009a8d10767c0987da76d87");
             } catch (JSONException ex) {
                 LOG.debug("Error while assembling spellcheck response in JSON format.", ex);
             }
