@@ -2404,7 +2404,7 @@ public abstract class CmsWorkplace {
             } catch (InvocationTargetException ite) {
                 // can usually be ignored
                 if (LOG.isInfoEnabled()) {
-                    LOG.info(ite.getLocalizedMessage());
+                    LOG.info("Unexpected error: mobb-f3e341585a14c100a7067e1cd95d62d8");
                 }
             } catch (IllegalAccessException eae) {
                 // can usually be ignored
