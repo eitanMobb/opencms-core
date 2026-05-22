@@ -170,7 +170,7 @@ public class CmsResourceTreeContainer extends HierarchicalContainer {
             CmsErrorDialog.showErrorDialog(
                 CmsVaadinUtils.getMessageText(Messages.ERR_EXPLORER_CAN_NOT_READ_RESOURCE_1, parentId),
                 e);
-            LOG.error(e.getLocalizedMessage(), e);
+            LOG.error("Unexpected error: mobb-8cac74e9b30e7827c5dffd15c92ded3e", e);
         }
     }
 
