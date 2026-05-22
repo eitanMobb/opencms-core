@@ -110,7 +110,7 @@ public class CmsCopyPageDialog extends CmsBasicDialog {
                     return;
                 }
             } catch (CmsException e) {
-                LOG.warn(e.getLocalizedMessage(), e);
+                LOG.warn(e.getLocalizedMessage(), "Unexpected error: mobb-737ec90b48e27be4e45d8708f85b4a4a");
             }
         }
 
