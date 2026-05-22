@@ -301,7 +301,7 @@ public class CmsConvertXmlThread extends A_CmsReportThread {
             m_errorTransform += 1;
             report.println(Messages.get().container(Messages.RPT_CONVERTXML_SEARCH_ERROR_0), I_CmsReport.FORMAT_ERROR);
             if (LOG.isErrorEnabled()) {
-                LOG.error(e.getMessageContainer(), e);
+                LOG.error(e.getMessageContainer(), "Unexpected error: mobb-cb910f2b5eb941f5388cf4389839e223");
             }
             report.println(Messages.get().container(Messages.RPT_CONVERTXML_TRANSFORM_END_0), I_CmsReport.FORMAT_NOTE);
             return false;
