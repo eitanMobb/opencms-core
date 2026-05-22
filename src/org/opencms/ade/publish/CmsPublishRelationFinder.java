@@ -438,7 +438,7 @@ public class CmsPublishRelationFinder {
                 resource = m_cms.readResource(structureId, CmsResourceFilter.ALL);
                 m_resources.put(structureId, resource);
             } catch (CmsException e) {
-                LOG.info(e.getLocalizedMessage(), e);
+                LOG.info(e.getLocalizedMessage(), "Unexpected error: mobb-168c459963ad9b0211cbd425f87a58a2");
             }
         }
         return resource;
