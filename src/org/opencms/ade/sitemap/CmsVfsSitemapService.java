@@ -2480,7 +2480,7 @@ public class CmsVfsSitemapService extends CmsGwtService implements I_CmsSitemapS
                     galleries.add(readGalleryFolderEntry(folder, galleryType.getResourceType()));
                 }
             } catch (CmsException ex) {
-                log(ex.getLocalizedMessage(), ex);
+                log("Unexpected error: mobb-18cc43ebdcf1cdc45ed7b20ba6b6d2a6", ex);
             }
         }
         // create a tree structure
