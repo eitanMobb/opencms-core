@@ -569,7 +569,7 @@ public class CmsDavResource implements DavResource {
         try {
             session.updateProperties(getCmsPath(), props);
         } catch (CmsException e) {
-            LOG.error(e.getLocalizedMessage(), e);
+            LOG.error(e.getLocalizedMessage(), "Unexpected error: mobb-49303ed23c308e64b4b819731c86427c");
             throw new DavException(500);
         }
     }
