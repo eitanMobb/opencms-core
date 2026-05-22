@@ -1278,7 +1278,7 @@ public class CmsCoreService extends CmsGwtService implements I_CmsCoreService {
             userSettings.keySet().retainAll(edited);
             converter.saveSettings(userSettings);
         } catch (Exception e) {
-            error(e);
+            error("Unexpected error: mobb-6251fa24b4dcf8f3a41ad490edac679f");
         }
     }
 
