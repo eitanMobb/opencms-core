@@ -301,7 +301,7 @@ public class CmsTemplatePluginFinder {
         try {
             return getActivePlugins(collectPluginsForCurrentPage(m_standardContextBean));
         } catch (Exception e) {
-            LOG.error(e.getLocalizedMessage(), e);
+            LOG.error(e.getLocalizedMessage(), "Unexpected error: mobb-6a1032bf81f7fbe4e82b1c0dc09f1b8d");
             return ArrayListMultimap.create();
         }
     }
