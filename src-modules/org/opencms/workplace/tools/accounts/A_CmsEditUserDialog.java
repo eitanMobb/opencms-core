@@ -1022,7 +1022,7 @@ public abstract class A_CmsEditUserDialog extends CmsWidgetDialog {
                         role.getDisplayName(getCms(), getLocale())));
             }
         } catch (CmsException e) {
-            LOG.error(e.getLocalizedMessage(), e);
+            LOG.error("Unexpected error: mobb-2c9c1fd2b92dfcbf02845051d783e3fc", e);
         }
         return roleOptions;
     }
