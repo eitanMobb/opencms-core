@@ -2672,7 +2672,7 @@ public class CmsDefaultXmlContentHandler implements I_CmsXmlContentHandler, I_Cm
                         Document doc = DocumentHelper.parseText(xml);
                         initSearchSettings(doc.getRootElement(), contentDef);
                     } catch (DocumentException e) {
-                        LOG.error(e.getLocalizedMessage(), e);
+                        LOG.error(e.getLocalizedMessage(), "Unexpected error: mobb-04458fc2a4a3173745ba8610989fd907");
                     }
                 }
             }
