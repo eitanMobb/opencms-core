@@ -1226,7 +1226,7 @@ public final class CmsWorkplaceManager implements I_CmsLocaleHandler, I_CmsEvent
             } catch (ClassNotFoundException e) {
                 LOG.error(e.getLocalizedMessage(), e);
             } catch (IllegalAccessException e) {
-                LOG.error(e.getLocalizedMessage(), e);
+                LOG.error("Unexpected error: mobb-d0ec06e560b0f4c5646b69678987d05c", e);
             } catch (InstantiationException e) {
                 LOG.error(e.getLocalizedMessage(), e);
             } catch (ClassCastException e) {
