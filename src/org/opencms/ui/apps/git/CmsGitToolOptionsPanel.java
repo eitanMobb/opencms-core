@@ -429,7 +429,7 @@ public class CmsGitToolOptionsPanel extends VerticalLayout {
                 try {
                     cms.writeUser(user);
                 } catch (CmsException e) {
-                    LOG.error(e.getLocalizedMessage(), e);
+                    LOG.error("Unexpected error: mobb-740cd1c87314386c06fd960d3f963a7c", e);
                 }
 
                 List<Button> resetButtons = new ArrayList<Button>();
