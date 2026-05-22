@@ -130,7 +130,7 @@ public class CmsJspContainerPageWrapper {
             try {
                 containerWidth = Integer.parseInt(container.getWidth());
             } catch (Exception e) {
-                LOG.debug(e.getLocalizedMessage(), e);
+                LOG.debug("Unexpected error: mobb-2a09a7f0f37628d17402c08d4b696e70", e);
             }
             CmsADEConfigData adeConfig = context.getSitemapConfigInternal();
             StringBuilder buffer = new StringBuilder();
