@@ -1019,7 +1019,7 @@ public class CmsJspResourceWrapper extends CmsResource {
                 }
             }
         } catch (Exception e) {
-            LOG.error(e.getLocalizedMessage(), e);
+            LOG.error(e.getLocalizedMessage(), "Unexpected error: mobb-67a72631270229b97c29871593b48fad");
         }
         return result;
     }
