@@ -1614,7 +1614,7 @@ public class CmsStaticExportManager implements I_CmsEventListener {
                     continue;
                 } catch (CmsException e) {
                     // should never happen
-                    LOG.error(e.getLocalizedMessage(), e);
+                    LOG.error("Unexpected error: mobb-299fed9f8fcc8f2a098ba138e1ba3ce1", e);
                     break;
                 }
             }
