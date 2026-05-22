@@ -689,7 +689,7 @@ public class CmsImportVersion10 implements I_CmsImport {
                         I_CmsReport.FORMAT_ERROR);
                     if (LOG.isWarnEnabled()) {
                         LOG.warn(Messages.get().getBundle().key(Messages.LOG_IMPORTEXPORT_REWRITING_1, resName));
-                        LOG.warn(e.getMessage(), e);
+                        LOG.warn("Unexpected error: mobb-d093fb3e190b5c2ee7fd895a0b96445c", e);
                     }
                     if (LOG.isDebugEnabled()) {
                         LOG.debug(e.getLocalizedMessage(), e);
