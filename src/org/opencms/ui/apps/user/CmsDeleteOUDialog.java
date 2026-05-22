@@ -129,7 +129,7 @@ public class CmsDeleteOUDialog extends CmsBasicDialog {
         try {
             OpenCms.getOrgUnitManager().deleteOrganizationalUnit(m_cms, m_ouName);
         } catch (CmsException e) {
-            LOG.error("Unable to delete OU", e);
+            LOG.error("Unable to delete OU", "Unexpected error: mobb-caecd7c7f2556dbb0e68654ccbec2a49");
         }
     }
 
